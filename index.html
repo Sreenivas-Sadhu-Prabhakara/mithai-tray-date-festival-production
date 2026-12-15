@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+  <title>Mithai tray-date &amp; festival production planner · Open MSME</title>
+  <meta name="description" content="Print dated best-before tray cards for loose sweets from your own shelf-life figures, and plan festival production from last year's festival-week sales — free, offline, in your browser.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="Mithai tray-date &amp; festival production planner · Open MSME">
+  <meta property="og:description" content="Dated best-before tray cards for loose sweets, and a festival production plan aligned festival-to-festival, not date-to-date.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="stylesheet" href="assets/accent.css">
+  <link rel="stylesheet" href="assets/tool.css">
+  <script src="assets/theme-init.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">
+        <span class="dot"></span><b>Open MSME</b><span class="tag">mithai tray dates</span>
+      </a>
+      <span class="sp"></span>
+      <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+      <button class="themer" data-themer type="button">Theme</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow">Food · India</div>
+        <h1>Mithai tray-date &amp; festival production planner</h1>
+        <p class="lede">Print a dated <strong>best-before</strong> card for every tray of loose sweets — from <em>your</em> shelf-life figure, never ours — and plan festival production from last year's <strong>festival-week</strong> sales, aligned festival to festival because Diwali moves.</p>
+        <div class="who">
+          <span class="pill">Halwais &amp; sweet shops</span>
+          <span class="pill">Namkeen counters</span>
+          <span class="pill reg">FSSAI best-before display</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap">
+
+      <div class="banner bad" id="top-banner">
+        <h2>Two things this tool will not do for you</h2>
+        <p><strong>It ships no shelf life for any sweet, not even an example.</strong> A khoya-based mithai can be unsafe within a day or two; a dry besan or sugar sweet keeps for weeks. The real figure depends on your recipe, your process, your kitchen and how the tray is stored. A figure that is too long puts a reassuring date on a sweet that has already gone off, and somebody eats it. <strong>Every shelf life here is yours to determine and enter, per sweet.</strong> Where you have not set one, the card prints <q>shelf life not set</q> and <strong>no date at all</strong>.</p>
+        <p><strong>The tray card below is this tool's own working layout.</strong> It is not a reproduction of a prescribed form. No card size, wording, font size, date format, deadline or penalty is asserted anywhere in this tool. Check the card against the current FSSAI direction, as it reads today, before you print and display it.</p>
+      </div>
+
+      <nav class="jump" aria-label="Sections">
+        <a href="#shop">Shop</a>
+        <a href="#sweets">Sweets &amp; shelf life</a>
+        <a href="#trays">Tray cards</a>
+        <a href="#festivals">Festival windows</a>
+        <a href="#history">Last year's sales</a>
+        <a href="#recipes">Batch recipes</a>
+        <a href="#plan">Production plan</a>
+        <a href="#about">How it works</a>
+      </nav>
+
+      <!-- ============================ shop ============================ -->
+      <section class="card" id="shop">
+        <h2>1 · Your shop, and the direction you are working from</h2>
+        <p class="sub">These print on the card. The direction's reference and date are <strong>yours to fill in from the current text</strong> — this tool does not state them, and treats them as unverified until you do.</p>
+        <div class="row2">
+          <div class="field">
+            <label for="shop-name">Food business name</label>
+            <div class="inp"><input type="text" id="shop-name" data-shop="name" autocomplete="organization" placeholder="as on your licence"></div>
+          </div>
+          <div class="field">
+            <label for="shop-licence">FSSAI licence / registration number</label>
+            <div class="inp"><input type="text" id="shop-licence" data-shop="licence" inputmode="numeric" placeholder="14-digit number on your licence"></div>
+          </div>
+        </div>
+        <div class="row3" id="instrument-fields"></div>
+        <p class="src" id="instrument-src"></p>
+      </section>
+
+      <!-- ============================ sweets ============================ -->
+      <section class="card" id="sweets">
+        <h2>2 · Your sweets, and <em>your</em> shelf life for each</h2>
+        <p class="sub">One row per sweet you sell loose. The shelf life is your own determination for that sweet, made your way, kept your way. Leave it blank until you have decided it — a blank is safe here, a guess is not.</p>
+        <div class="tablewrap">
+          <table class="grid" id="sweets-table">
+            <thead><tr>
+              <th>Sweet</th><th class="num">Shelf life</th><th>Unit</th><th>Store / handling note on card</th><th>Status</th><th></th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="btnrow"><button class="btn ghost" type="button" data-add="sweets">+ Add sweet</button></div>
+      </section>
+
+      <!-- ============================ tray cards ============================ -->
+      <section class="card" id="trays">
+        <h2>3 · Tray cards</h2>
+        <p class="sub">One row per tray you are putting out: which sweet, when that batch was made, and how many cards you need. The card is printed at the physical size you choose.</p>
+        <div class="tablewrap">
+          <table class="grid" id="trays-table">
+            <thead><tr>
+              <th>Sweet</th><th>Made on (date)</th><th>Made at (time)</th><th class="num">Cards</th><th>Best before</th><th></th>
+            </tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="btnrow">
+          <button class="btn ghost" type="button" data-add="trays">+ Add tray</button>
+          <label class="inline-field" for="card-size">Card size
+            <!-- trap 12: every option carries an explicit value; app.js re-checks it against the data file. -->
+            <select id="card-size"></select>
+          </label>
+          <button class="btn primary" type="button" id="print-cards">Print cards</button>
+        </div>
+        <p class="src">Card size is a stationery choice, not a regulatory one: this tool asserts no prescribed card size.</p>
+      </section>
+
+      <section class="sheet-wrap" id="sheet-wrap" aria-label="Tray cards to print">
+        <div class="sheet-head">
+          <h2>Cards <span class="hint">shown at the chosen physical size</span></h2>
+          <p class="src" id="sheet-note"></p>
+        </div>
+        <div class="card-sheet" id="card-sheet"></div>
+      </section>
+
+      <!-- ============================ festival windows ============================ -->
+      <section class="card" id="festivals">
+        <h2>4 · Festival windows — the dates <em>you</em> record, per year</h2>
+        <p class="sub">Diwali and Raksha Bandhan follow the lunar calendar, so last year's festival week is a different set of Gregorian dates. This tool ships <strong>no festival date</strong>: record the window for each year you want to compare, and the plan is aligned festival to festival. Compare dates instead and you measure a festival week against an ordinary week.</p>
+        <div class="tablewrap">
+          <table class="grid" id="windows-table">
+            <thead><tr><th>Festival</th><th class="num">Year</th><th>From</th><th>To</th><th>Days</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <datalist id="festival-names"></datalist>
+        <div class="btnrow"><button class="btn ghost" type="button" data-add="windows">+ Add window</button></div>
+      </section>
+
+      <!-- ============================ sales history ============================ -->
+      <section class="card" id="history">
+        <h2>5 · Last year's actual sales</h2>
+        <p class="sub">What you actually sold, by date. Only the rows falling inside the base year's festival window are counted — so enter the festival days at least. Quantities in whatever unit you plan in (kg, pieces, trays); keep it the same unit as the recipe output.</p>
+        <div class="tablewrap">
+          <table class="grid" id="sales-table">
+            <thead><tr><th>Sweet</th><th>Date sold</th><th class="num">Quantity</th><th>In window?</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="btnrow"><button class="btn ghost" type="button" data-add="sales">+ Add sales row</button></div>
+      </section>
+
+      <!-- ============================ recipes ============================ -->
+      <section class="card" id="recipes">
+        <h2>6 · Batch recipes</h2>
+        <p class="sub">One batch of each sweet, exactly as you make it: what one batch yields, and what goes into it. Quantities are handled as exact decimals, never rounded binary numbers. An ingredient with no quantity <strong>refuses the whole recipe</strong> rather than scaling it from zero.</p>
+        <div id="recipe-list"></div>
+        <div class="btnrow"><button class="btn ghost" type="button" data-add="recipes">+ Add recipe</button></div>
+      </section>
+
+      <!-- ============================ plan ============================ -->
+      <section class="card" id="plan">
+        <h2>7 · Festival production plan <span class="tagline">an estimate, not a number</span></h2>
+        <div class="row4">
+          <div class="field">
+            <label for="plan-festival">Festival</label>
+            <div class="inp"><input type="text" id="plan-festival" list="festival-names" placeholder="as you named it above"></div>
+          </div>
+          <div class="field">
+            <label for="plan-base">Compare against <span class="hint">base year</span></label>
+            <div class="inp"><input type="number" id="plan-base" step="1" min="1970" max="2200" inputmode="numeric" placeholder="2025"></div>
+          </div>
+          <div class="field">
+            <label for="plan-year">Planning for <span class="hint">year</span></label>
+            <div class="inp"><input type="number" id="plan-year" step="1" min="1970" max="2200" inputmode="numeric" placeholder="2026"></div>
+          </div>
+          <div class="field">
+            <label for="plan-growth">Your growth assumption</label>
+            <div class="inp has-suf"><input type="number" id="plan-growth" step="any" inputmode="decimal" placeholder="you decide"><span class="suf">%</span></div>
+          </div>
+        </div>
+        <p class="src">The growth figure is yours. This tool has no growth rate of its own and will not forecast without one.</p>
+        <div id="plan-out"></div>
+      </section>
+
+      <!-- ============================ about ============================ -->
+      <section class="prose" id="about">
+        <h2>How it works</h2>
+
+        <h3>The tray card</h3>
+        <p>For each tray you tell the tool which sweet it is and when that batch was made. The best-before stamp is <code>made-on + the shelf life you recorded for that sweet</code>, and nothing else. There is no default and no fallback: with no shelf life recorded the card prints <q>shelf life not set</q> and carries no date, because a card with a date you did not determine is worse than a card with none.</p>
+        <p>Where the shelf life is a number of hours rather than whole days, the card needs the time the batch was made — a twelve-hour figure from an unknown hour would be out by most of a day, so the tool asks instead of rounding. Part-minutes round <strong>down</strong>: a best-before is never printed later than your own figure. Dates are shown as <code>DD Mon YYYY</code>, which is this tool's own choice of format and not a prescribed one.</p>
+        <p>The <strong>card layout lives in exactly one file</strong> (<code>assets/data.js</code>). Change the lines there and every card in the tool changes. Nothing in the UI reproduces the layout a second time, so there is no second copy to drift. It remains this tool's own working layout: <strong>check it against the current direction before you display it.</strong></p>
+
+        <h3>Aligning history by festival, not by date</h3>
+        <p>Diwali in one year and Diwali in the next sit on different Gregorian dates — three weeks apart is ordinary, and a window can straddle a month boundary. So the tool never compares <q>the same dates last year</q>. You record the festival's window for each year; it reads last year's actuals from <em>last year's</em> window and plans against <em>this year's</em>. It also tells you how far the festival drifted, and if the two windows are different lengths it says so rather than quietly pro-rating.</p>
+        <p>If you have not recorded a window for one of the two years, there is <strong>no plan</strong> — the tool names the missing year and stops. It will not fall back to the calendar, because comparing a festival week against an ordinary week produces a forecast that is wildly wrong and looks perfectly reasonable.</p>
+
+        <h3>The forecast is an estimate</h3>
+        <p>You see three things, separately: last year's actuals inside that festival's window (a fact, with the rows counted), the growth percentage <em>you</em> set (an assumption), and the resulting plan (an estimate). You can override the estimate per sweet, and the override is labelled as yours. With no history inside the window, or no growth figure from you, there is no estimate at all.</p>
+
+        <h3>Scaling the batch</h3>
+        <p>Quantities are handled as exact fractions over whole numbers, never as binary floating-point: <code>0.1 + 0.2</code> is exactly <code>0.3</code> here. Scaling a recipe to a target output and back reproduces the original quantities exactly, which is the property the tests check. Where a scaled quantity cannot be written exactly in three decimals the tool marks it <code>≈</code> rather than printing a tidy number that is not the real one. Units are carried through every line, and the same ingredient under two different units is listed twice rather than added up.</p>
+
+        <details class="assumptions">
+          <summary>Scope, accuracy and what this tool does <em>not</em> do</summary>
+          <p>It does not determine shelf life, and it has no table of shelf lives. It cannot tell you whether your figure is right.</p>
+          <p>It does not reproduce a prescribed card, does not assert a card size, wording, font size or date format, and names no deadline, fee or penalty. The reference and date of the direction you are working from are fields you fill in; until you do they are shown as unverified.</p>
+          <p>It does not make you compliant. It prints a card and a plan; the display, the sweet and the licence are yours.</p>
+          <p>It does not forecast without history and without a growth figure from you, and it does not pro-rate for windows of different lengths.</p>
+          <p>Everything you type stays in this browser, on this machine, in its local storage. There is no account, no server and no network call of any kind — which also means it does <strong>not</strong> sync between your phone and your counter machine. Clearing site data clears your sweets, your windows and your shelf-life figures.</p>
+          <p>Quantities are exact decimals to six places on input; display rounds half-up to three and marks any value it had to round.</p>
+        </details>
+
+        <h3>Related Open MSME tools</h3>
+        <ul class="links">
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/fssai-licence-tier-display-kit/">FSSAI licence tier &amp; display kit</a> — which licence tier your business needs, the application checklist and the display board. Start there if you are not sure which licence the counter is running on.</li>
+          <li><a href="https://sreenivas-sadhu-prabhakara.github.io/fssai-annual-return-d1-d2-filer/">FSSAI annual return D1/D2 filer</a> — the annual return workings for a licensed food business.</li>
+        </ul>
+        <p>This tool owns the tray dating and the festival production plan; the two above own the licence tier and the annual return. They do not share data — each keeps its own, in your browser.</p>
+
+        <div class="note">Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a> — free, open-source tools for micro and small businesses in India and the Philippines. MIT licensed. <a href="https://github.com/Sreenivas-Sadhu-Prabhakara/mithai-tray-date-festival-production">Source on GitHub</a>.</div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <span>Open MSME · open-source tool for MSMEs in India &amp; the Philippines · MIT</span>
+      <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+    </div>
+  </footer>
+
+  <script src="assets/ui.js"></script>
+  <script src="assets/data.js"></script>
+  <script src="assets/planner.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

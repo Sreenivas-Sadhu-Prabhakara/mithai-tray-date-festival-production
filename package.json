@@ -1,0 +1,6 @@
+{
+  "name": "mithai-tray-date-festival-production",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test" }
+}

@@ -1,0 +1,109 @@
+/* mithai-tray-date-festival-production — tool-specific layer on top of the shared kit.
+   The tray-card block at the bottom is the printed artifact: its sizes are in millimetres
+   so what you see on screen at 100% is the card that comes out of the printer. */
+
+.banner { background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--warn); border-radius:var(--radius); padding:16px 18px; margin:24px 0 8px; }
+.banner.bad { border-left-color:var(--bad); }
+.banner h2 { margin:0 0 8px; font-size:1rem; }
+.banner p { margin:0 0 8px; font-size:.9rem; color:var(--ink-2); }
+.banner p:last-child { margin-bottom:0; }
+.banner q { font-family:var(--mono); font-size:.85em; }
+
+.jump { display:flex; flex-wrap:wrap; gap:8px; margin:18px 0 6px; }
+.jump a { font-family:var(--mono); font-size:.74rem; padding:5px 10px; border-radius:999px; background:var(--surface-2); border:1px solid var(--line); color:var(--ink-2); }
+.jump a:hover { color:var(--ink); border-color:var(--ink-3); text-decoration:none; }
+
+section.card { margin:18px 0; scroll-margin-top:66px; }
+section.card h2 .tagline { font-family:var(--mono); font-size:.68rem; font-weight:500; color:var(--ink-3); text-transform:uppercase; letter-spacing:.04em; margin-left:6px; }
+.sub { margin:-6px 0 16px; font-size:.88rem; color:var(--ink-2); max-width:78ch; }
+.src { font-size:.78rem; color:var(--ink-3); margin:10px 0 0; max-width:78ch; }
+.row3 { display:grid; grid-template-columns:1fr; gap:12px; }
+.row4 { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+@media (min-width:760px){ .row3 { grid-template-columns:repeat(3,1fr); } .row4 { grid-template-columns:repeat(4,1fr); } }
+.inline-field { display:flex; align-items:center; gap:8px; font-size:.85rem; font-weight:600; color:var(--ink-2); }
+.inline-field select { width:auto; }
+
+/* ---- editable grids ---- */
+.tablewrap { overflow-x:auto; margin:0 -4px; }
+table.grid { width:100%; border-collapse:collapse; font-size:.88rem; min-width:620px; }
+table.grid th { text-align:left; font-size:.74rem; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-3); font-weight:700; padding:0 6px 7px; border-bottom:1px solid var(--line-2); white-space:nowrap; }
+table.grid th.num { text-align:right; }
+table.grid td { padding:5px 6px; border-bottom:1px solid var(--line); vertical-align:middle; }
+table.grid input, table.grid select { padding:8px 9px; font-size:.88rem; }
+table.grid input.num { text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums; }
+table.grid td.state { font-size:.8rem; }
+table.grid tbody tr:last-child td { border-bottom:none; }
+.empty { color:var(--ink-3); font-size:.86rem; font-style:italic; padding:14px 6px; }
+.del { font:inherit; font-size:.9rem; line-height:1; cursor:pointer; border:1px solid var(--line-2); background:var(--surface); color:var(--ink-3); border-radius:7px; padding:7px 10px; }
+.del:hover { color:var(--bad); border-color:var(--bad); }
+
+.chip { font-family:var(--mono); font-size:.7rem; padding:3px 8px; border-radius:999px; border:1px solid var(--line); background:var(--surface-2); color:var(--ink-2); white-space:nowrap; display:inline-block; }
+.chip.ok { color:var(--ok); border-color:color-mix(in srgb,var(--ok) 40%,var(--line)); }
+.chip.warn { color:var(--warn); border-color:color-mix(in srgb,var(--warn) 45%,var(--line)); }
+.chip.bad { color:var(--bad); border-color:color-mix(in srgb,var(--bad) 45%,var(--line)); background:color-mix(in srgb,var(--bad) 7%,var(--surface)); font-weight:700; }
+
+/* ---- recipes ---- */
+.recipe { border:1px solid var(--line); border-radius:var(--radius); padding:14px 16px; margin:0 0 14px; background:var(--surface-2); }
+.recipe-head { display:grid; grid-template-columns:1fr; gap:10px; align-items:end; }
+@media (min-width:760px){ .recipe-head { grid-template-columns:2fr 1fr 1fr auto; } }
+.recipe h3 { margin:0 0 10px; font-size:.95rem; }
+.recipe .field { margin:0; }
+
+/* ---- plan output ---- */
+.plan-block { border:1px solid var(--line); border-left:3px solid var(--tool); border-radius:var(--radius); padding:14px 16px; margin:14px 0; background:var(--surface); }
+.plan-block.blocked { border-left-color:var(--bad); }
+.plan-block h3 { margin:0 0 4px; font-size:1rem; }
+.plan-block .why { margin:0 0 10px; font-size:.84rem; color:var(--ink-3); }
+.basis { display:grid; grid-template-columns:1fr; gap:10px; margin:12px 0; }
+@media (min-width:700px){ .basis { grid-template-columns:repeat(3,1fr); } }
+.basis > div { background:var(--surface-2); border:1px solid var(--line); border-radius:9px; padding:10px 12px; }
+.basis .k { font-size:.72rem; text-transform:uppercase; letter-spacing:.04em; color:var(--ink-3); font-weight:700; }
+.basis .v { font-size:1.25rem; font-weight:800; font-variant-numeric:tabular-nums; letter-spacing:-.02em; }
+.basis .n { font-size:.78rem; color:var(--ink-3); }
+.basis .fact .v { color:var(--ink); }
+.basis .assume .v { color:var(--warn); }
+.basis .est .v { color:var(--tool-text); }
+.problems { margin:8px 0 0; padding-left:18px; font-size:.85rem; color:var(--bad); }
+.problems li { margin:3px 0; }
+.override { display:flex; align-items:center; gap:8px; flex-wrap:wrap; font-size:.84rem; color:var(--ink-2); margin-top:10px; }
+.override input { width:auto; max-width:150px; }
+table.mini { width:100%; border-collapse:collapse; font-size:.85rem; margin-top:10px; }
+table.mini th, table.mini td { text-align:left; padding:6px 4px; border-bottom:1px solid var(--line); }
+table.mini td.num, table.mini th.num { text-align:right; font-family:var(--mono); font-variant-numeric:tabular-nums; }
+table.mini tr.total td { font-weight:700; border-top:2px solid var(--line-2); border-bottom:none; }
+.approx { color:var(--ink-3); }
+
+/* ---- the printed artifact: tray cards at physical size ---- */
+.sheet-wrap { margin:26px 0; }
+.sheet-head h2 { font-size:1.1rem; margin:0 0 4px; }
+.sheet-head .hint { font-weight:400; font-size:.8rem; color:var(--ink-3); }
+.card-sheet { display:flex; flex-wrap:wrap; gap:4mm; margin-top:14px; }
+.tcard {
+  width:var(--cw,70mm); height:var(--ch,50mm);
+  box-sizing:border-box; padding:3mm 3.4mm;
+  border:0.3mm solid #111; border-radius:1mm; background:#fff; color:#111;
+  font-family:var(--sans); display:flex; flex-direction:column; gap:0.6mm; overflow:hidden;
+}
+.tcard .l-sweet { font-size:4.2mm; font-weight:800; line-height:1.1; letter-spacing:-.01em; }
+.tcard .l-sub { font-size:2.5mm; color:#333; line-height:1.2; }
+.tcard .l-body { font-size:2.8mm; color:#111; }
+.tcard .l-body b, .tcard .l-foot b { font-weight:700; }
+.tcard .l-stamp { margin-top:auto; border-top:0.3mm solid #111; padding-top:1.2mm; font-size:3.4mm; font-weight:800; }
+.tcard .l-stamp .lbl { display:block; font-size:2.3mm; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#333; }
+.tcard .l-foot { font-size:2.2mm; color:#444; }
+.tcard .k { font-size:2.3mm; text-transform:uppercase; letter-spacing:.05em; color:#555; font-weight:700; }
+.tcard.unset { border-color:#b91c1c; }
+.tcard.unset .l-stamp { border-top-color:#b91c1c; color:#b91c1c; }
+.tcard .l-stamp.unset { color:#b91c1c; }
+
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .tcard { box-shadow:0 0 0 1px var(--line); } }
+
+@media print {
+  .banner, .jump, .sheet-head .src { display:none; }
+  .card-sheet { gap:3mm; }
+  .tcard { break-inside:avoid; }
+  /* "Print cards" sets this class so the trays are the only thing on the paper. */
+  body.printing-cards > main > .wrap > *:not(.sheet-wrap), body.printing-cards .hero, body.printing-cards .foot { display:none !important; }
+  body.printing-cards .sheet-head { display:none; }
+  @page { margin:8mm; }
+}
